@@ -1,31 +1,48 @@
 #include <ncurses.h>
+#include <stdio.h>
+#include <locale.h>
+#define HEIGHT 10
+#define WIDTH 40
+#define Y (LINES - HEIGHT) / 2
+#define X (COLS - WIDTH) / 2
 
-void init_colors() {
+const char *intens_menu[] = {
+    "1. Programas",
+    "2. Configurações",
+    "3. Iniciar interface gráfica",
+    "4. Sair para o TTY"
+};
+
+int init_colors() {
     if (has_colors() == FALSE) {
         endwin();
         printf("Seu terminal não suporta cores. \n");
-        return;
+        return 1;
     }
     start_color();
     init_pair(1, COLOR_WHITE, COLOR_BLUE);
+    return 0;
 }
 
 int main() {
+    setlocale(LC_ALL, "");
     initscr();
     noecho();
     curs_set(0);
-    init_colors();
+    int erro = init_colors();
+    if (erro == 1) {
+        return 1;
+    }
     bkgd(COLOR_PAIR(1));
     mvprintw(3, 5, "Bem vindo ao Shell TUI do TUX OS");
     mvprintw(5, 5, "Pressione qualquer tecla para continuar...");
     refresh();
     getch();
-    int height = 10;
-    int width = 40;
-    int lines = (LINES - height) / 2;
-    int cols = (COLS - width) / 2;
-    WINDOW *menu_principal = newwin(height, width, lines, cols);
+    erase();
+    refresh();
+    WINDOW *menu_principal = newwin(HEIGHT, WIDTH, Y, X);
     box(menu_principal, 0, 0);
+    wrefresh(menu_principal);
     getch();
     endwin();
     return 0;
