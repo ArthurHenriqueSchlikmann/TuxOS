@@ -6,7 +6,7 @@
 #define Y (LINES - HEIGHT) / 2
 #define X (COLS - WIDTH) / 2
 
-const char *intens_menu[] = {
+const char *itens_menu[] = {
     "1. Programas",
     "2. Configurações",
     "3. Iniciar interface gráfica",
