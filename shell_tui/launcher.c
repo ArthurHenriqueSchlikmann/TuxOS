@@ -6,11 +6,17 @@
 #define Y (LINES - HEIGHT) / 2
 #define X (COLS - WIDTH) / 2
 
-const char *itens_menu[] = {
+const char *itens_menu_principal[] = {
     "1. Programas",
     "2. Configurações",
     "3. Iniciar interface gráfica",
     "4. Sair para o TTY"
+};
+
+const char *programas[] = {
+    "1. NCDU",
+    "2. MPV",
+    "3. Links"
 };
 
 int init_colors() {
