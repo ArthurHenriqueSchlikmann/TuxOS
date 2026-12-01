@@ -4,13 +4,13 @@
 class Interface:
     def perguntas():
         print('-------------------------------------------------')
-        print('----------CANIVETE MATEMÁTICO - TUX OS---------- ')
+        print('----------CANIVETE MATEMÁTICO - TUX OS-----------')
         print('-------------------------------------------------')
-        print('- #1 - ADIÇÃO                                  - ')
-        print('- #2 - SUBTRAÇÃO                               - ')
-        print('- #3 - MULTIPLICAÇÃO                           - ')
-        print('- #4 - DIVISÃO                                 - ')
-        print('- #5 - ALGÉBRICA (em desenvolvimento)          - ')
+        print('- #1 - ADIÇÃO                                   -')
+        print('- #2 - SUBTRAÇÃO                                -')
+        print('- #3 - MULTIPLICAÇÃO                            -')
+        print('- #4 - DIVISÃO                                  -')
+        print('- #5 - ALGÉBRICA (em desenvolvimento)           -')
         entrada = input('Digite um número [1-5]: ')
         print('-------------------------------------------------')
         Interface.escolhas(entrada)
@@ -58,7 +58,10 @@ class Interface:
 # Classe que faz as operações matemáticas e possui funções auxiliares do programa
 class Core:
     def tchau(erro):
-        print(f'Programa encerrado. Erro: {erro}')
+        if erro == 0:
+            print('Programa encerrado, nenhum erro')
+        else:
+            print(f'Programa encerrado. Erro: {erro}')
         exit(erro)
 
     def converter(n):
