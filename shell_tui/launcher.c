@@ -61,10 +61,12 @@ int main() {
     uint8_t selecionado = 0;
     int tecla;
     while(true) {
-        mvwprintw(menu_principal, 0, 3, " MENU PRINCIPAL");
+        mvwprintw(menu_principal, 0, 3, " MENU PRINCIPAL ");
         wrefresh(menu_principal);
         getch();
-        endwin();
-        return 0;
+        if(selecionado == 4) {
+            endwin();
+            return 0;
+        }
     }
 }
