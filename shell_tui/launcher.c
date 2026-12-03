@@ -2,24 +2,27 @@
 #include <stdio.h>
 #include <locale.h>
 #include <stdint.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <unistd.h>
 #define HEIGHT 10
 #define WIDTH 40
 #define Y (LINES - HEIGHT) / 2
 #define X (COLS - WIDTH) / 2
 
 const char *itens_menu_principal[] = {
-    "1. Programas",
-    "2. Configurações",
-    "3. Iniciar interface gráfica",
-    "4. Sair para o TTY",
-    "5. Desligar o Computador",
-    "6. Reiniciar o Computador"
+    "0. Programas",
+    "1. Configurações",
+    "2. Iniciar interface gráfica",
+    "3. Sair para o Bash",
+    "4. Desligar o Computador",
+    "5. Reiniciar o Computador"
 };
 
 const char *programas[] = {
     "1. NCDU",
     "2. MPV",
-    "3. Links",
+    "3. Links"
 };
 
 int init_colors() {
@@ -31,6 +34,7 @@ int init_colors() {
     start_color();
     init_pair(1, COLOR_WHITE, COLOR_BLUE);
     init_pair(2, COLOR_WHITE, COLOR_BLACK);
+    init_pair(3, COLOR_BLUE, COLOR_WHITE);
     return 0;
 }
 
@@ -55,6 +59,7 @@ int main() {
     refresh();
     WINDOW *menu_principal = newwin(HEIGHT, WIDTH, Y, X);
     wbkgd(menu_principal, COLOR_PAIR(1));
+    keypad(menu_principal, true);
     box(menu_principal, 0, 0);
     wrefresh(menu_principal);
     uint8_t itens = 6;
@@ -63,10 +68,67 @@ int main() {
     while(true) {
         mvwprintw(menu_principal, 0, 3, " MENU PRINCIPAL ");
         wrefresh(menu_principal);
-        getch();
-        if(selecionado == 4) {
-            endwin();
-            return 0;
+        for(uint8_t i = 0; i < itens; i++) {
+            if(i == selecionado) {
+                wattron(menu_principal, COLOR_PAIR(3));
+                mvwprintw(menu_principal, i + 2, 5, itens_menu_principal[i]);
+                wattroff(menu_principal, COLOR_PAIR(3));
+            } else {
+                mvwprintw(menu_principal, i + 2, 5, itens_menu_principal[i]);
+            }
+        }
+        tecla = wgetch(menu_principal);
+        switch(tecla) {
+            case KEY_DOWN:
+                if(selecionado == itens - 1) {
+                    selecionado = 0;
+                } else {
+                    selecionado++;
+                }
+                break;
+            case KEY_UP:
+                if(selecionado == 0) {
+                    selecionado = itens - 1;
+                } else {
+                    selecionado--;
+                }
+                break;
+            case '\n':
+                if(selecionado == 6) {
+                    endwin();
+                    system("/usr/bin/reboot");
+                }
+                if(selecionado == 5) {
+                    endwin();
+                    system("/usr/bin/poweroff");
+                }
+                if(selecionado == 3) {
+                    pid_t pid = fork();
+                    if(pid >= 0) {
+                        if(pid == 0) {
+                            endwin();
+                            execl("/usr/bin/bash", "bash", NULL);
+                        } else {
+                            wait(NULL);
+                            endwin();
+                            refresh();
+                            keypad(stdscr, true);
+                            keypad(menu_principal, true);
+                            noecho();
+                            curs_set(0);
+                            clear();
+                            refresh();
+                            box(menu_principal, 0, 0);
+                            touchwin(menu_principal);
+                            wrefresh(menu_principal);
+                        }
+                    } else {
+                        endwin();
+                        printf("Erro ao iniciar o bash! \n");
+                        return 1;
+                    }
+                }
+                break;
         }
     }
 }
