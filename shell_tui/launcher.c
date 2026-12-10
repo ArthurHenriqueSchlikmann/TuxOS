@@ -96,7 +96,7 @@ int main() {
                     selecionado--;
                 }
                 break;
-            case '\n':
+            case '\n': case KEY_ENTER:
                 if(selecionado == 6) {
                     endwin();
                     system("/usr/bin/reboot");
@@ -130,6 +130,10 @@ int main() {
                         printf("Erro ao iniciar o bash! \n");
                         return 1;
                     }
+                }
+                if(selecionado == 2) {
+                    endwin();
+                    system("/usr/bin/startx");
                 }
                 if(selecionado == 0) {
                     bool continuar = true;
@@ -168,9 +172,36 @@ int main() {
                                         selecionado++;
                                     }
                                     break;
-                                case '\n':
+                                case '\n': case KEY_ENTER:
                                     if(selecionado == 5) {
                                         continuar = false;
+                                    }
+                                    if(selecionado == 0) {
+                                        pid_t pid = fork();
+                                        if(pid >= 0) {
+                                            if (pid == 0) {
+                                                endwin();
+                                                execl("/usr/bin/bash", "bash", "/opt/tuxos/ncurses.sh", NULL);
+                                            } else {
+                                                wait(NULL);
+                                                endwin();
+                                                refresh();
+                                                keypad(stdscr, true);
+                                                keypad(menu_apps, true);
+                                                noecho();
+                                                curs_set(0);
+                                                clear();
+                                                refresh();
+                                                box(menu_apps, 0, 0);
+                                                touchwin(menu_apps);
+                                                wrefresh(menu_apps);
+                                            }
+                                            
+                                        } else {
+                                            endwin();
+                                            printf("Erro ao iniciar o programa\n");
+                                            return 1;
+                                        }
                                     }
                                     break;
                             }
