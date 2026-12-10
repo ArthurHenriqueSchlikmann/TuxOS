@@ -140,7 +140,7 @@ int main() {
                     const uint8_t itens_apps = 6;
                     werase(menu_principal);
                     wrefresh(menu_principal);
-                    WINDOW *menu_apps = newwin(HEIGHT, WIDTH, X, Y);
+                    WINDOW *menu_apps = newwin(HEIGHT, WIDTH, Y, X);
                     box(menu_apps, 0, 0);
                     mvwprintw(menu_apps, 0, 3, "SUBMENU PROGRAMAS");
                     wrefresh(menu_apps);
