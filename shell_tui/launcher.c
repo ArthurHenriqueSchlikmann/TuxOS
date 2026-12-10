@@ -167,12 +167,25 @@ int main() {
                                     }
                                     break;
                                 case '\n':
-                                    
+                                    if(selecionado == 6) {
+                                        continuar = false;
+                                    }
                                     break;
-                                }
+                            }
                         }
                     
                     }
+                    endwin();
+                    refresh();
+                    keypad(stdscr, true);
+                    keypad(menu_principal, true);
+                    noecho();
+                    curs_set(0);
+                    clear();
+                    refresh();
+                    box(menu_principal, 0, 0);
+                    touchwin(menu_principal);
+                    wrefresh(menu_principal);
             break;
         }
     }
