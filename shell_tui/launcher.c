@@ -136,16 +136,18 @@ int main() {
                     const uint8_t itens_apps = 6;
                     werase(menu_principal);
                     wrefresh(menu_principal);
+                    WINDOW *menu_apps = newwin(HEIGHT, WIDTH, X, Y);
+                    box(menu_apps, 0, 0);
+                    mvwprintw(menu_apps, 0, 3, "SUBMENU PROGRAMAS");
+                    wrefresh(menu_apps);
                     while (continuar) {
-                        WINDOW *menu_apps = newwin(HEIGHT, WIDTH, X, Y);
-                        box(menu_apps, 0, 0);
                             for(uint8_t i = 0; i < itens_apps; i++) {
                                 if(i == selecionado) {
                                     wattron(menu_apps, COLOR_PAIR(3));
-                                    mvwprintw(menu_apps, i + 2, 5, itens_menu_principal[i]);
+                                    mvwprintw(menu_apps, i + 2, 5, programas[i]);
                                     wattroff(menu_apps, COLOR_PAIR(3));
                                 } else {
-                                    mvwprintw(menu_apps, i + 2, 5, itens_menu_principal[i]);
+                                    mvwprintw(menu_apps, i + 2, 5, programas[i]);
                                 }
                                 wrefresh(menu_apps);
                             }
@@ -167,25 +169,24 @@ int main() {
                                     }
                                     break;
                                 case '\n':
-                                    if(selecionado == 6) {
+                                    if(selecionado == 5) {
                                         continuar = false;
                                     }
                                     break;
                             }
                         }
-                    
+                        endwin();
+                        refresh();
+                        keypad(stdscr, true);
+                        keypad(menu_principal, true);
+                        noecho();
+                        curs_set(0);
+                        clear();
+                        refresh();
+                        box(menu_principal, 0, 0);
+                        touchwin(menu_principal);
+                        wrefresh(menu_principal);
                     }
-                    endwin();
-                    refresh();
-                    keypad(stdscr, true);
-                    keypad(menu_principal, true);
-                    noecho();
-                    curs_set(0);
-                    clear();
-                    refresh();
-                    box(menu_principal, 0, 0);
-                    touchwin(menu_principal);
-                    wrefresh(menu_principal);
             break;
         }
     }
