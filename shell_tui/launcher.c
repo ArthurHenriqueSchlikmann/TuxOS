@@ -164,7 +164,7 @@ int main() {
                             switch (tecla) {
                                 case KEY_UP:
                                     if (selecionado_apps == 0) {
-                                        selecionado_apps = itens_apps;
+                                        selecionado_apps = (itens_apps - 1);
                                     } else {
                                         selecionado_apps--;
                                     }
