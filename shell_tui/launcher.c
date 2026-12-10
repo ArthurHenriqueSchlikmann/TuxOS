@@ -145,6 +145,7 @@ int main() {
                     wrefresh(menu_principal);
                     WINDOW *menu_apps = newwin(HEIGHT, WIDTH, Y, X);
                     box(menu_apps, 0, 0);
+                    wbkgd(menu_apps, COLOR_PAIR(1));
                     mvwprintw(menu_apps, 0, 3, "SUBMENU PROGRAMAS");
                     wrefresh(menu_apps);
                     while (continuar) {
