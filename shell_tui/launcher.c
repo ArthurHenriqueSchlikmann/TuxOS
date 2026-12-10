@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
 #define HEIGHT 10
 #define WIDTH 40
 #define Y (LINES - HEIGHT) / 2
@@ -134,10 +135,12 @@ int main() {
                 if(selecionado == 2) {
                     endwin();
                     system("/usr/bin/startx");
+                    refresh();
                 }
                 if(selecionado == 0) {
                     bool continuar = true;
                     const uint8_t itens_apps = 6;
+                    uint8_t selecionado_apps = 0;
                     werase(menu_principal);
                     wrefresh(menu_principal);
                     WINDOW *menu_apps = newwin(HEIGHT, WIDTH, Y, X);
@@ -146,7 +149,7 @@ int main() {
                     wrefresh(menu_apps);
                     while (continuar) {
                             for(uint8_t i = 0; i < itens_apps; i++) {
-                                if(i == selecionado) {
+                                if(i == selecionado_apps) {
                                     wattron(menu_apps, COLOR_PAIR(3));
                                     mvwprintw(menu_apps, i + 2, 5, programas[i]);
                                     wattroff(menu_apps, COLOR_PAIR(3));
@@ -159,24 +162,24 @@ int main() {
                             tecla = wgetch(menu_apps);
                             switch (tecla) {
                                 case KEY_UP:
-                                    if (selecionado == 0) {
-                                        selecionado = itens_apps;
+                                    if (selecionado_apps == 0) {
+                                        selecionado_apps = itens_apps;
                                     } else {
-                                        selecionado--;
+                                        selecionado_apps--;
                                     }
                                     break;
                                 case KEY_DOWN:
-                                    if (selecionado == (itens_apps - 1)) {
-                                        selecionado = 0;
+                                    if (selecionado_apps == (itens_apps - 1)) {
+                                        selecionado_apps = 0;
                                     } else {
-                                        selecionado++;
+                                        selecionado_apps++;
                                     }
                                     break;
                                 case '\n': case KEY_ENTER:
-                                    if(selecionado == 5) {
+                                    if(selecionado_apps == 5) {
                                         continuar = false;
                                     }
-                                    if(selecionado == 0) {
+                                    if(selecionado_apps == 0) {
                                         pid_t pid = fork();
                                         if(pid >= 0) {
                                             if (pid == 0) {
