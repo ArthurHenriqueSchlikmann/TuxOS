@@ -20,9 +20,12 @@ const char *itens_menu_principal[] = {
 };
 
 const char *programas[] = {
-    "1. NCDU",
-    "2. MPV",
-    "3. Links"
+    "0. NCDU",
+    "1. MPV",
+    "2. Links",
+    "3. Htop",
+    "4. TuxOS GAMING",
+    "5. Voltar"
 };
 
 int init_colors() {
@@ -62,7 +65,7 @@ int main() {
     keypad(menu_principal, true);
     box(menu_principal, 0, 0);
     wrefresh(menu_principal);
-    uint8_t itens = 6;
+    const uint8_t itens = 6;
     uint8_t selecionado = 0;
     int tecla;
     while(true) {
@@ -128,7 +131,35 @@ int main() {
                         return 1;
                     }
                 }
-                break;
+                if(selecionado == 0) {
+                    bool continuar = true;
+                    const uint8_t itens_apps = 6;
+                    werase(menu_principal);
+                    wrefresh(menu_principal);
+                    while (continuar) {
+                        WINDOW *menu_apps = newwin(HEIGHT, WIDTH, X, Y);
+                        box(menu_apps, 0, 0);
+                            for(uint8_t i = 0; i < itens_apps; i++) {
+                                if(i == selecionado) {
+                                    wattron(menu_apps, COLOR_PAIR(3));
+                                    mvwprintw(menu_apps, i + 2, 5, itens_menu_principal[i]);
+                                    wattroff(menu_apps, COLOR_PAIR(3));
+                                } else {
+                                    mvwprintw(menu_apps, i + 2, 5, itens_menu_principal[i]);
+                                }
+                                wrefresh(menu_apps);
+                            }
+                            keypad();
+                            tecla = wgetch(menu_apps);
+                            switch (expression) {
+                            case KEY_UP:
+                                /* code */
+                                break;
+                            }
+                        }
+                    
+                    }
+            break;
         }
     }
 }
