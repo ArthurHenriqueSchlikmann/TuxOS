@@ -149,13 +149,27 @@ int main() {
                                 }
                                 wrefresh(menu_apps);
                             }
-                            keypad();
+                            keypad(menu_apps, true);
                             tecla = wgetch(menu_apps);
-                            switch (expression) {
-                            case KEY_UP:
-                                /* code */
-                                break;
-                            }
+                            switch (tecla) {
+                                case KEY_UP:
+                                    if (selecionado == 0) {
+                                        selecionado = itens_apps;
+                                    } else {
+                                        selecionado--;
+                                    }
+                                    break;
+                                case KEY_DOWN:
+                                    if (selecionado == (itens_apps - 1)) {
+                                        selecionado = 0;
+                                    } else {
+                                        selecionado++;
+                                    }
+                                    break;
+                                case '\n':
+                                    
+                                    break;
+                                }
                         }
                     
                     }
