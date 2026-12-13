@@ -208,6 +208,9 @@ int main() {
                                         }
                                     }
                                     break;
+                                case 27:
+                                    endwin();
+                                    return 0;
                             }
                         }
                         endwin();
@@ -222,7 +225,10 @@ int main() {
                         touchwin(menu_principal);
                         wrefresh(menu_principal);
                     }
-            break;
+                break;
+            case 27:
+                endwin();
+                return 0;
         }
     }
 }
