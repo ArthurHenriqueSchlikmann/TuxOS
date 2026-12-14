@@ -29,6 +29,6 @@ end
 
 print("Sua vida é ", player.vida)
 print("Você tem ", player.armadura, " pontos de armadura")
-print("Atacar\nSe curar\nUsar item\nNada")
+print("1. Atacar\n2. Se curar\n3. Usar item\n4. Nada")
 io.write("O que você deseja fazer? ")
 local desejo = io.read()
