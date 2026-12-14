@@ -12,9 +12,13 @@ end
 function Inimigos:atacar()
     local probabilidade = math.random(1, 4)
     if(probabilidade == 4) then
-        return true
+        return 1
     else
-        return false
+        if(probabilidade == 3) then
+            return 2
+        else
+            return 3
+        end
     end
 end
 
