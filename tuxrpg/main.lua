@@ -18,15 +18,15 @@ local atacou = virus:atacar()
 if(atacou == 1) then
     player.vida = player.vida - (25 - player.armadura)
     print("Você foi atacado por um golpe crítico")
-else
-    if(atacou == 2) then
-        player.vida = player.vida - (5 - player.armadura)
-        print("Você foi atacado")
-        
-    else
-        print("O inimigo decidiu não te atacar")
-    end
 end
+if(atacou == 2) then
+    player.vida = player.vida - (5 - player.armadura)
+    print("Você foi atacado")
+end
+if(atacou == 3) then
+    print("O inimigo decidiu não te atacar")
+end
+
 print("Sua vida é ", player.vida)
 print("Você tem ", player.armadura, " pontos de armadura")
 print("Atacar\nSe curar\nUsar item\nNada")
