@@ -206,6 +206,21 @@ int main() {
                                             printf("Erro ao iniciar o programa\n");
                                             return 1;
                                         }
+                                        if(selecionado_apps == 2) {
+                                            endwin();
+                                            printf("Em desenvolvimento");
+                                            return 0;
+                                        }
+                                        if(selecionado_apps == 3) {
+                                            endwin();
+                                            printf("Em desenvolvimento");
+                                            return 0;
+                                        }
+                                        if(selecionado_apps == 4) {
+                                            endwin();
+                                            printf("Em desenvolvimento (sou dev mais ferrado de todos)");
+                                            return 0;
+                                        }
                                     }
                                     break;
                                 case 27:
