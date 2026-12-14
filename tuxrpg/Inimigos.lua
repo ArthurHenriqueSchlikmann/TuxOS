@@ -9,4 +9,13 @@ function Inimigos:new(nome, defesa, dano)
     return instancia
 end
 
+function Inimigos:atacar()
+    local probabilidade = math.random(1, 4)
+    if(probabilidade == 4) then
+        return true
+    else
+        return false
+    end
+end
+
 return Inimigos
