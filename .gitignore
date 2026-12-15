@@ -1,2 +1,4 @@
 .venv
 shell_tui/launcher
+media_player/bin
+media_player/obj
