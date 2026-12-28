@@ -18,6 +18,7 @@ end
 
 function Inimigos:atacar()
     local probabilidade = math.random(1, 5)
+    print("DEBUG PROBABILIDADE=", probabilidade)
     if(probabilidade == 4) then
         return 1
     end

@@ -9,7 +9,7 @@ print("O computador de Tux foi invadido por diversos vírus que estão se prolif
 print("Cabe a você tiralos do computador dele")
 
 
-local espada_base = Item:new("Espada Básica", "Espada", 10)
+local espada_base = Item:new("Espada Básica", "Espada", 1)
 local virus = Inimigo:new("SFFJFSJHGS", 1, 1)
 local player = Player:new()
 local atacou

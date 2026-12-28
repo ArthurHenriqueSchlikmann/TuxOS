@@ -10,15 +10,16 @@ end
 
 function Player:atacar(item)
     local chance = math.random(0, 10)
+    print("DEBUG CHANCE=", chance)
     local dano
     local ataque
     if item == "Espada Basica" then
         dano = 1
     end
     if chance == 0 then
-        ataque = dano
-    else
         ataque = dano + 5
+    else
+        ataque = dano
     end
     return ataque
 end
