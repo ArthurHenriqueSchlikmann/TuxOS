@@ -16,7 +16,7 @@ local atacou
 local tutorial = true
 
 print("Você acabou de encontrar um inimigo")
-repeat
+while tutorial do
     atacou = virus:atacar()
     if(atacou == 1) then
         player.vida = player.vida - (25 - player.armadura)
@@ -48,5 +48,5 @@ repeat
             tutorial = false
         end
     end
-until tutorial == true
+end
 print("Até agora programei apenas isso")

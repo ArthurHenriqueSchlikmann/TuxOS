@@ -9,7 +9,7 @@ function Player:new()
 end
 
 function Player:atacar(item)
-    local chance = math.random(0, 1)
+    local chance = math.random(0, 10)
     local dano
     local ataque
     if item == "Espada Basica" then
