@@ -36,7 +36,7 @@ repeat
     io.write("O que você deseja fazer? ")
     local desejo = io.read()
     if desejo == "1" then
-        local dano = player:atacar()
+        local dano = player:atacar("Espada Basica")
         if dano > 5 then
             print("Você deu um ataque crítico")
         end

@@ -1,8 +1,8 @@
 local Inimigos = {}
 Inimigos.__index = Inimigos
+local vida_inimigo
 
 function Inimigos:new(nome, defesa, dano)
-    local vida_inimigo
     local instancia = setmetatable({}, self)
     instancia.nome = nome
     instancia.defesa = defesa
@@ -29,7 +29,7 @@ function Inimigos:atacar()
 end
 
 function Inimigos:hit(dano)
-    if Inimigos.vida > dano then
+    if vida_inimigo > dano then
         Inimigos.vida = Inimigos.vida - dano
         return 0
     else
