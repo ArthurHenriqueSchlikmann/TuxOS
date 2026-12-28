@@ -10,7 +10,6 @@ class Interface:
         print('- #2 - SUBTRAÇÃO                                -')
         print('- #3 - MULTIPLICAÇÃO                            -')
         print('- #4 - DIVISÃO                                  -')
-        print('- #5 - ALGÉBRICA (em desenvolvimento)           -')
         entrada = input('Digite um número [1-5]: ')
         print('-------------------------------------------------')
         Interface.escolhas(entrada)
@@ -20,7 +19,7 @@ class Interface:
         try:
             opcao = int(opcao)
         except ValueError:
-            print('Erro: Digite um número entre 1 e 5')
+            print('Erro: Digite um número entre 1 e 4')
             Core.tchau(5)
         if(opcao == 1 or opcao == 2 or opcao == 3 or opcao == 4):
             num1 = input('Digite o primeiro número: ')
