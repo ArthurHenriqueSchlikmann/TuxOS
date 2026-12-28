@@ -1,0 +1,12 @@
+[submodule "TuxOS-media-player"]
+	path = TuxOS-media-player
+	url = git@github.com:ArthurHenriqueSchlikmann/TuxOS-media-player.git
+[submodule "tux-launcher"]
+	path = tux-launcher
+	url = git@github.com:ArthurHenriqueSchlikmann/tux-launcher.git
+[submodule "TuxOS-canivete-matematico"]
+	path = TuxOS-canivete-matematico
+	url = git@github.com:ArthurHenriqueSchlikmann/TuxOS-canivete-matematico.git
+[submodule "TuxRPG"]
+	path = TuxRPG
+	url = git@github.com:ArthurHenriqueSchlikmann/TuxRPG.git
