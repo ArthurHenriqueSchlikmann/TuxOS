@@ -32,3 +32,10 @@ print("Você tem ", player.armadura, " pontos de armadura")
 print("1. Atacar\n2. Se curar\n3. Usar item\n4. Nada")
 io.write("O que você deseja fazer? ")
 local desejo = io.read()
+if desejo == "1" then
+    local dano = player:atacar()
+    if dano > 5 then
+        print("Você deu um ataque crítico")
+    end
+    virus:hit()
+end

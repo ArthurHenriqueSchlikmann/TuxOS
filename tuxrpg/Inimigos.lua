@@ -21,4 +21,8 @@ function Inimigos:atacar()
     end
 end
 
+function Inimigos:hit()
+    
+end
+
 return Inimigos

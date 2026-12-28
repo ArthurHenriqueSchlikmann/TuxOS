@@ -14,6 +14,7 @@ class MediaPlayer {
             X = Pos.Center(),
             Y = Pos.Center()
         };
+            
         janela.Add(label);
         app.Run(janela);
         app.Dispose();
