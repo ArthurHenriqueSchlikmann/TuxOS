@@ -37,5 +37,10 @@ if desejo == "1" then
     if dano > 5 then
         print("Você deu um ataque crítico")
     end
-    virus:hit()
+    local virus_tutorial_vivo = virus:hit(dano)
+    if virus_tutorial_vivo == 0 then
+        print("Mais um turno")
+    else
+        print("Você venceu a primeira batalha")
+    end
 end
