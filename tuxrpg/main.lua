@@ -42,5 +42,6 @@ if desejo == "1" then
         print("Mais um turno")
     else
         print("Você venceu a primeira batalha")
+        
     end
 end
